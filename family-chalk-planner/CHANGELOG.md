@@ -3,6 +3,15 @@
 The app runs the board's own releases; these are their notes, newest first. Every release is also on
 https://github.com/joshua-d-miller/family-chalk-planner/releases
 
+## 1.5.2
+
+## 1.5.2 — Safer pictures
+A security check-up, from GitHub's code scanning: nothing you do on the board changes.
+- **Fixed:** a color picked with **+** reaches a picture only as a color: anything else in the color box is
+  left out of the picture's address, for a Game Icons picture and for a doodle or sticker on a light board.
+
+Full notes: https://github.com/joshua-d-miller/family-chalk-planner/releases/tag/v1.5.2
+
 ## 1.5.1
 
 ## 1.5.1 — Updates
