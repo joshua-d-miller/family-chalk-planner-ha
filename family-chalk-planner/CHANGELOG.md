@@ -3,6 +3,15 @@
 The app runs the board's own releases; these are their notes, newest first. Every release is also on
 https://github.com/joshua-d-miller/family-chalk-planner/releases
 
+## 1.5.1
+
+## 1.5.1 — Updates
+Nothing you do on the board changes.
+- **Updated:** the libraries the board is built with, to their latest fixes, among them the picture library
+  (`sharp`), which fixes some memory leaks when resizing pictures.
+
+Full notes: https://github.com/joshua-d-miller/family-chalk-planner/releases/tag/v1.5.1
+
 ## 1.4.3
 
 ## 1.4.3 — Fixes
