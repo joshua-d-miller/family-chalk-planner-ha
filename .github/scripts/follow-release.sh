@@ -3,14 +3,16 @@
 ===============================================================================
  Family Chalk Planner for Home Assistant | Scripts | follow-release.sh
 ===============================================================================
- Version:   0.17.1
+ Version:   1.5.3
  Author:    Joshua D. Miller, Claude
  Created:   2026-11-14
- Updated:   2026-11-14
+ Updated:   2026-12-12
 
  Purpose:
      Keeps the app in step with the board: reads the newest release of
-     joshua-d-miller/family-chalk-planner, checks its image is published
+     joshua-d-miller/family-chalk-planner, checks it passed on a real Home
+     Assistant OS (the board's release tags it ha-v<version> once it has)
+     and its image is published
      (ghcr.io/joshua-d-miller/family-chalk-planner:<version>), then sets
      that version in family-chalk-planner/config.yaml and adds its notes
      to the app's CHANGELOG.md. Home Assistant then offers the update.
@@ -26,6 +28,9 @@
  -------   ----------   -------   --------------------------------------------
  0.17.1    2026-11-14   joshua    New file.
                         claude
+
+ 1.5.3     2026-12-12   joshua    Waits for the release to pass on Home
+                        claude    Assistant OS (its ha-v<version> tag).
 ===============================================================================
 HEADER
 
@@ -48,6 +53,17 @@ version="${tag#v}"
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Unexpected release tag: $tag"; exit 1; }
 current="$(sed -n 's/^version: *"\{0,1\}\([^"]*\)"\{0,1\} *$/\1/p' "$CONFIG")"
 if [ "$current" = "$version" ]; then out "changed=false"; echo "Already on $version"; exit 0; fi
+
+# ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: #
+### ------------------------------------ ###
+### | Passed on a real Home Assistant OS | ###
+### ------------------------------------ ###
+### The board's release installs its image as this app on Home Assistant OS, ###
+### then tags it ha-v<version>: until then, families aren't offered it       ###
+if ! curl -fsSL -o /dev/null "${auth[@]}" -H 'Accept: application/vnd.github+json' \
+     "https://api.github.com/repos/$BOARD/git/ref/tags/ha-$tag"; then
+  out "changed=false"; echo "$version hasn't passed on Home Assistant OS yet: trying again later"; exit 0
+fi
 
 # ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: #
 ### ------------------------------------------------- ###
