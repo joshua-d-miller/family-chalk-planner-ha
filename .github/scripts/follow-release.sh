@@ -60,7 +60,7 @@ if [ "$current" = "$version" ]; then out "changed=false"; echo "Already on $vers
 ### ------------------------------------ ###
 ### The board's release installs its image as this app on Home Assistant OS, ###
 ### then tags it ha-v<version>: until then, families aren't offered it       ###
-if ! curl -fsS -o /dev/null "${auth[@]}" -H 'Accept: application/vnd.github+json' \
+if ! curl -fsSL -o /dev/null "${auth[@]}" -H 'Accept: application/vnd.github+json' \
      "https://api.github.com/repos/$BOARD/git/ref/tags/ha-$tag"; then
   out "changed=false"; echo "$version hasn't passed on Home Assistant OS yet: trying again later"; exit 0
 fi
