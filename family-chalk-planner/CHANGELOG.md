@@ -3,6 +3,20 @@
 The app runs the board's own releases; these are their notes, newest first. Every release is also on
 https://github.com/joshua-d-miller/family-chalk-planner/releases
 
+## 1.6.2
+
+## 1.6.2 — The Docker image and the Home Assistant app
+1.6.1 for Docker and Home Assistant: their image for 1.6.1 failed to build, so they stayed on 1.6.0. Nothing you
+do on the board changes, and a board updated with `deploy/update.sh` has had 1.6.1 already.
+- **Fixed:** the image's screens are built once, on the build machine's own platform, instead of again under
+  emulation for the Raspberry Pi (arm64), where the build crashed.
+- **Fixed:** when a release stops partway, running its failed parts again finishes it, instead of failing
+  because the tag and the release are already there.
+- The README starts with badges: the latest release, the build, Node.js, Docker, the Home Assistant app, the
+  license and the demo.
+
+Full notes: https://github.com/joshua-d-miller/family-chalk-planner/releases/tag/v1.6.2
+
 ## 1.6.0
 
 ## 1.6.0 — The paper planner
