@@ -3,6 +3,17 @@
 The app runs the board's own releases; these are their notes, newest first. Every release is also on
 https://github.com/joshua-d-miller/family-chalk-planner/releases
 
+## 1.7.1
+
+## 1.7.1 — Moving pictures again
+- **Fixed: pictures, drawings and words can be dragged again.** Since 1.7.0, dragging something to another day, or
+  dragging its corner to resize it or its handle to turn it, did nothing.
+- **Better: the month on a phone.** A day there is too small for words, so each event is a dot in its color (and a
+  small can on trash day); tap the day to read them. The rows are all the same height, and the month's name no longer
+  runs into List | Month.
+
+Full notes: https://github.com/joshua-d-miller/family-chalk-planner/releases/tag/v1.7.1
+
 ## 1.7.0
 
 ## 1.7.0 — Sharing the load
